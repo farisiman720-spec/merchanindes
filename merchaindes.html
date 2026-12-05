@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAND ANDA</title>
+  <link rel="stylesheet" href="merchaindes.css" />
+</head>
+<body>
+
+  <!-- Halaman masuk -->
+  <div id="gate" class="gate">
+    <div class="gate-pattern" aria-hidden="true"></div>
+    <div class="gate-content">
+      <h1 class="gate-title">ENTER</h1>
+      <button id="enterBtn" class="btn btn-solid">Masuk ke kedai</button>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="X">X</a>
+        <a href="#" aria-label="Pinterest">PN</a>
+      </div>
+      <p class="copyright">© 2026 BRAND ANDA</p>
+    </div>
+  </div>
+
+  <!-- Laman utama -->
+  <div id="site" class="site" hidden>
+    <header class="topbar">
+      <a href="#" class="logo">BRAND ANDA</a>
+      <nav class="nav">
+        <a href="#produk">Produk</a>
+        <a href="#tentang">Tentang</a>
+        <button id="cartToggle" class="cart-btn">Troli (<span id="cartCount">0</span>)</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Koleksi Terbaru</h2>
+      <p>Pilihan terhad. Bayar dengan Kad Debit, DuitNow, atau COD.</p>
+      <a href="#produk" class="btn btn-solid">Lihat produk</a>
+    </section>
+
+    <section id="produk" class="products">
+      <h3 class="section-title">Produk</h3>
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <section id="tentang" class="about">
+      <h3 class="section-title">Tentang</h3>
+      <p>Kami menjual produk pilihan dengan kualiti terjamin. Hantaran ke seluruh Malaysia.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Kaedah pembayaran: Kad Debit · DuitNow · COD</p>
+      <p>© 2026 BRAND ANDA</p>
+    </footer>
+  </div>
+
+  <!-- Troli -->
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="cartPanel" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Troli anda</h3>
+      <button id="cartClose" class="close-btn" aria-label="Tutup">×</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Jumlah</span><strong id="cartTotal">RM 0.00</strong></div>
+      <button id="checkoutBtn" class="btn btn-solid btn-block" disabled>Teruskan ke bayaran</button>
+    </div>
+  </aside>
+
+  <!-- Checkout -->
+  <div id="checkoutModal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="drawer-head">
+        <h3>Bayaran</h3>
+        <button id="checkoutClose" class="close-btn" aria-label="Tutup">×</button>
+      </div>
+
+      <form id="checkoutForm" novalidate>
+        <label>Nama penuh
+          <input type="text" name="nama" required />
+        </label>
+        <label>No. telefon
+          <input type="tel" name="telefon" placeholder="01x-xxxxxxx" required />
+        </label>
+        <label>Alamat penghantaran
+          <textarea name="alamat" rows="3" required></textarea>
+        </label>
+
+        <fieldset class="payment">
+          <legend>Kaedah pembayaran</legend>
+          <label class="pay-option">
+            <input type="radio" name="bayar" value="debit" checked />
+            <span>Kad Debit</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="bayar" value="duitnow" />
+            <span>DuitNow</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="bayar" value="cod" />
+            <span>COD (Bayar semasa terima)</span>
+          </label>
+        </fieldset>
+
+        <!-- Panel kad debit -->
+        <div id="panelDebit" class="pay-panel">
+          <label>No. kad
+            <input type="text" name="kadNo" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" />
+          </label>
+          <div class="row">
+            <label>Tarikh luput
+              <input type="text" name="kadExp" placeholder="MM/YY" maxlength="5" />
+            </label>
+            <label>CVV
+              <input type="password" name="kadCvv" inputmode="numeric" maxlength="4" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Panel DuitNow -->
+        <div id="panelDuitnow" class="pay-panel" hidden>
+          <p>Imbas kod QR DuitNow di bawah, kemudian muat naik bukti pembayaran.</p>
+          <div class="qr-placeholder">QR DUITNOW</div>
+          <label>Bukti pembayaran (gambar)
+            <input type="file" name="bukti" accept="image/*" />
+          </label>
+        </div>
+
+        <!-- Panel COD -->
+        <div id="panelCod" class="pay-panel" hidden>
+          <p>Bayar tunai kepada kurier apabila barang sampai.</p>
+        </div>
+
+        <div class="drawer-foot">
+          <div class="total-row"><span>Jumlah</span><strong id="payTotal">RM 0.00</strong></div>
+          <button type="submit" class="btn btn-solid btn-block">Sahkan pesanan</button>
+          <p id="formError" class="error" role="alert"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pengesahan -->
+  <div id="successModal" class="modal" hidden>
+    <div class="modal-box center">
+      <h3>Pesanan diterima</h3>
+      <p id="orderInfo"></p>
+      <button id="successClose" class="btn btn-solid">Tutup</button>
+    </div>
+  </div>
+
+  <script src="merchaindes.js"></script>
+</body>
+</html>
